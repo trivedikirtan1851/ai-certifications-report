@@ -36,7 +36,7 @@ export default function Login() {
 
             {/* User - Manus Login */}
             <Card className="premium-card p-6 space-y-4 border-2 border-accent/30 hover:border-accent/60 transition-colors">
-              <h3 className="font-semibold text-foreground text-lg">Sign in with Manus</h3>
+              <h3 className="font-semibold text-foreground text-lg">Sign in Kirtan</h3>
               <p className="text-sm text-muted-foreground">
                 Access your personalized dashboard, save certifications, take quizzes, and write reviews
               </p>
@@ -46,7 +46,7 @@ export default function Login() {
                 size="lg"
               >
                 <LogIn className="w-4 h-4 mr-2" />
-                Sign in with Manus
+                Sign in Kirtan
               </Button>
             </Card>
 
