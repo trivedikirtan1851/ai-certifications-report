@@ -476,6 +476,12 @@ export default function Home() {
               </ul>
             </div>
             <div>
+              <h4 className="font-semibold text-foreground mb-3">Admin</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><a href="/admin" className="hover:text-accent transition-colors">Admin Panel</a></li>
+              </ul>
+            </div>
+            <div>
               <h4 className="font-semibold text-foreground mb-3">Resources</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="#" className="hover:text-accent transition-colors">Comparison Guide</a></li>
