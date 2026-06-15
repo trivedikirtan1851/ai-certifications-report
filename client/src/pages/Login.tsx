@@ -7,7 +7,7 @@ import { useEffect } from "react";
 import { LogIn, Shield, Users } from "lucide-react";
 
 export default function Login() {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
   const [, setLocation] = useLocation();
 
   useEffect(() => {
@@ -17,97 +17,130 @@ export default function Login() {
   }, [isAuthenticated, setLocation]);
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <div className="w-full max-w-md space-y-8">
+    <div className="min-h-screen bg-background py-12">
+      <div className="container max-w-5xl">
         {/* Header */}
-        <div className="text-center space-y-2">
-          <h1 className="text-4xl font-bold text-foreground">Welcome Back</h1>
-          <p className="text-muted-foreground">Sign in to access your AI Certification dashboard</p>
+        <div className="text-center space-y-2 mb-12">
+          <h1 className="text-5xl font-bold text-foreground">Welcome to AI Certifications</h1>
+          <p className="text-lg text-muted-foreground">Choose your login option to get started</p>
         </div>
 
-        {/* Login Options */}
-        <div className="space-y-4">
-          {/* Manus OAuth Login */}
-          <Card className="premium-card p-6 space-y-4">
-            <h2 className="font-semibold text-foreground flex items-center gap-2">
-              <LogIn className="w-5 h-5 text-accent" />
-              Sign in with Manus
+        {/* Two Column Layout - User and Admin */}
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          {/* USER SECTION */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
+              <Users className="w-6 h-6 text-accent" />
+              For Users
             </h2>
-            <p className="text-sm text-muted-foreground">
-              Use your Manus account to access all features
-            </p>
-            <Button
-              onClick={() => (window.location.href = getLoginUrl())}
-              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-              size="lg"
-            >
-              Sign in with Manus
-            </Button>
-          </Card>
 
-          {/* Demo Access */}
-          <Card className="premium-card p-6 space-y-4">
-            <h2 className="font-semibold text-foreground flex items-center gap-2">
-              <Users className="w-5 h-5 text-accent" />
-              Demo Access
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              Explore the platform without signing in
-            </p>
-            <Button
-              onClick={() => setLocation("/")}
-              variant="outline"
-              size="lg"
-              className="w-full"
-            >
-              Continue as Guest
-            </Button>
-          </Card>
+            {/* User - Manus Login */}
+            <Card className="premium-card p-6 space-y-4 border-2 border-accent/30 hover:border-accent/60 transition-colors">
+              <h3 className="font-semibold text-foreground text-lg">Sign in with Manus</h3>
+              <p className="text-sm text-muted-foreground">
+                Access your personalized dashboard, save certifications, take quizzes, and write reviews
+              </p>
+              <Button
+                onClick={() => (window.location.href = getLoginUrl())}
+                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+                size="lg"
+              >
+                <LogIn className="w-4 h-4 mr-2" />
+                Sign in with Manus
+              </Button>
+            </Card>
 
-          {/* Admin Access */}
-          <Card className="premium-card p-6 space-y-4 border-accent/50">
-            <h2 className="font-semibold text-foreground flex items-center gap-2">
-              <Shield className="w-5 h-5 text-accent" />
-              Admin Access
+            {/* User - Demo Access */}
+            <Card className="premium-card p-6 space-y-4">
+              <h3 className="font-semibold text-foreground text-lg">Continue as Guest</h3>
+              <p className="text-sm text-muted-foreground">
+                Explore all certifications, take quizzes, and compare options without signing in
+              </p>
+              <Button
+                onClick={() => setLocation("/")}
+                variant="outline"
+                size="lg"
+                className="w-full border-2 border-accent/30 hover:border-accent/60"
+              >
+                Continue as Guest
+              </Button>
+            </Card>
+
+            {/* User Features */}
+            <Card className="premium-card p-4 bg-accent/5 border-accent/20">
+              <h4 className="font-semibold text-foreground mb-3 text-sm">User Features:</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>✅ Save favorite certifications</li>
+                <li>✅ Take recommendation quizzes</li>
+                <li>✅ Compare certifications</li>
+                <li>✅ Write and read reviews</li>
+                <li>✅ Track learning progress</li>
+              </ul>
+            </Card>
+          </div>
+
+          {/* ADMIN SECTION */}
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold text-foreground mb-6 flex items-center gap-2">
+              <Shield className="w-6 h-6 text-accent" />
+              For Admins
             </h2>
-            <p className="text-sm text-muted-foreground">
-              Sign in to manage certifications and reviews
-            </p>
-            <Button
-              onClick={() => (window.location.href = getLoginUrl())}
-              className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
-              size="lg"
-            >
-              Admin Sign in
-            </Button>
-          </Card>
+
+            {/* Admin - Manus Login */}
+            <Card className="premium-card p-6 space-y-4 border-2 border-accent/50 hover:border-accent/80 transition-colors bg-accent/5">
+              <h3 className="font-semibold text-foreground text-lg">Admin Sign in</h3>
+              <p className="text-sm text-muted-foreground">
+                Access the admin dashboard to manage certifications, reviews, and user data
+              </p>
+              <Button
+                onClick={() => (window.location.href = getLoginUrl())}
+                className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+                size="lg"
+              >
+                <Shield className="w-4 h-4 mr-2" />
+                Admin Sign in
+              </Button>
+            </Card>
+
+            {/* Admin Features */}
+            <Card className="premium-card p-4 bg-accent/5 border-accent/20">
+              <h4 className="font-semibold text-foreground mb-3 text-sm">Admin Features:</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li>✅ Manage certifications</li>
+                <li>✅ Approve/reject reviews</li>
+                <li>✅ View user analytics</li>
+                <li>✅ Edit certification details</li>
+                <li>✅ Monitor platform activity</li>
+              </ul>
+            </Card>
+          </div>
         </div>
 
-        {/* Features */}
+        {/* Global Features */}
         <div className="space-y-4">
-          <h3 className="font-semibold text-foreground text-center">Features Available After Login</h3>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="text-sm text-center p-3 bg-gray-50 rounded-lg">
-              <p className="font-medium text-foreground">Save Certifications</p>
-              <p className="text-xs text-muted-foreground">Build your favorites list</p>
-            </div>
-            <div className="text-sm text-center p-3 bg-gray-50 rounded-lg">
-              <p className="font-medium text-foreground">Take Quizzes</p>
-              <p className="text-xs text-muted-foreground">Get recommendations</p>
-            </div>
-            <div className="text-sm text-center p-3 bg-gray-50 rounded-lg">
-              <p className="font-medium text-foreground">Write Reviews</p>
-              <p className="text-xs text-muted-foreground">Share your experience</p>
-            </div>
-            <div className="text-sm text-center p-3 bg-gray-50 rounded-lg">
-              <p className="font-medium text-foreground">Compare Options</p>
-              <p className="text-xs text-muted-foreground">Side-by-side analysis</p>
-            </div>
+          <h3 className="text-xl font-bold text-foreground text-center">Available to Everyone</h3>
+          <div className="grid md:grid-cols-4 gap-4">
+            <Card className="premium-card p-4 text-center">
+              <p className="font-medium text-foreground mb-1">Browse Certifications</p>
+              <p className="text-xs text-muted-foreground">Explore all 10 AI certifications</p>
+            </Card>
+            <Card className="premium-card p-4 text-center">
+              <p className="font-medium text-foreground mb-1">Take Quizzes</p>
+              <p className="text-xs text-muted-foreground">Get personalized recommendations</p>
+            </Card>
+            <Card className="premium-card p-4 text-center">
+              <p className="font-medium text-foreground mb-1">Compare Options</p>
+              <p className="text-xs text-muted-foreground">Side-by-side comparison</p>
+            </Card>
+            <Card className="premium-card p-4 text-center">
+              <p className="font-medium text-foreground mb-1">Download Guides</p>
+              <p className="text-xs text-muted-foreground">Get text comparison guides</p>
+            </Card>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="text-center text-sm text-muted-foreground">
+        <div className="text-center text-sm text-muted-foreground mt-12">
           <p>By signing in, you agree to our Terms of Service and Privacy Policy</p>
         </div>
       </div>
