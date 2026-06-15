@@ -1,8 +1,7 @@
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { ChevronDown, TrendingUp, Clock, DollarSign, Target } from "lucide-react";
 
@@ -359,7 +358,7 @@ export default function Home() {
 
           {/* Certification Cards Grid */}
           <div className="staggered-grid md:grid-cols-2 lg:grid-cols-3">
-            {filteredCertifications.map((cert, index) => (
+            {filteredCertifications.map((cert) => (
               <div key={cert.id} className="premium-card overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:scale-105">
                 {/* Provider Badge */}
                 <div className="h-1" style={{ backgroundColor: cert.color }} />
@@ -473,4 +472,3 @@ export default function Home() {
     </div>
   );
 }
-
