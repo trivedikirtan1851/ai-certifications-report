@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, savedCertifications } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,57 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function saveCertification(userId: number, certificationId: number, certificationName: string) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot save certification: database not available");
+    return;
+  }
+
+  try {
+    await db.insert(savedCertifications).values({
+      userId,
+      certificationId,
+      certificationName,
+    });
+  } catch (error) {
+    console.error("[Database] Failed to save certification:", error);
+    throw error;
+  }
+}
+
+export async function removeSavedCertification(userId: number, certificationId: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot remove saved certification: database not available");
+    return;
+  }
+
+  try {
+    await db.delete(savedCertifications).where(
+      and(
+        eq(savedCertifications.userId, userId),
+        eq(savedCertifications.certificationId, certificationId)
+      )
+    );
+  } catch (error) {
+    console.error("[Database] Failed to remove saved certification:", error);
+    throw error;
+  }
+}
+
+export async function getUserSavedCertifications(userId: number) {
+  const db = await getDb();
+  if (!db) {
+    console.warn("[Database] Cannot get saved certifications: database not available");
+    return [];
+  }
+
+  try {
+    const result = await db.select().from(savedCertifications).where(eq(savedCertifications.userId, userId));
+    return result;
+  } catch (error) {
+    console.error("[Database] Failed to get saved certifications:", error);
+    return [];
+  }
+}

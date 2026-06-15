@@ -8,6 +8,13 @@
       "when": 1781490618794,
       "tag": "0000_wild_hawkeye",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1781491008328,
+      "tag": "0001_rare_the_renegades",
+      "breakpoints": true
     }
   ]
 }

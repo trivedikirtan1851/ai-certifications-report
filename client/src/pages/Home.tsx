@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { ChevronDown, TrendingUp, Clock, DollarSign, Target } from "lucide-react";
+import { CertificationModal } from "@/components/CertificationModal";
 
 /**
  * Design System: Asymmetric Knowledge Hub
@@ -159,6 +160,8 @@ const demandData = [
 export default function Home() {
   const [selectedLevel, setSelectedLevel] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"cost" | "duration" | "demand">("demand");
+  const [selectedCert, setSelectedCert] = useState<typeof certifications[0] | null>(null);
+  const [savedCerts, setSavedCerts] = useState<number[]>([]);
 
   const filteredCertifications = useMemo(() => {
     let filtered = certifications;
@@ -403,7 +406,11 @@ export default function Home() {
                   </div>
 
                   {/* CTA */}
-                  <Button variant="outline" className="w-full mt-4 border-accent text-accent hover:bg-accent/10">
+                  <Button
+                    variant="outline"
+                    className="w-full mt-4 border-accent text-accent hover:bg-accent/10"
+                    onClick={() => setSelectedCert(cert)}
+                  >
                     Learn More
                   </Button>
                 </div>
@@ -469,6 +476,21 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Certification Modal */}
+      {selectedCert && (
+        <CertificationModal
+          isOpen={!!selectedCert}
+          onClose={() => setSelectedCert(null)}
+          certification={selectedCert}
+          onSave={(certId) => {
+            setSavedCerts((prev) =>
+              prev.includes(certId) ? prev.filter((id) => id !== certId) : [...prev, certId]
+            );
+          }}
+          isSaved={savedCerts.includes(selectedCert.id)}
+        />
+      )}
     </div>
   );
 }

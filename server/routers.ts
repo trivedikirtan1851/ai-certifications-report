@@ -1,10 +1,11 @@
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { z } from "zod";
+import { saveCertification, removeSavedCertification, getUserSavedCertifications } from "./db";
 
 export const appRouter = router({
-    // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
@@ -17,12 +18,32 @@ export const appRouter = router({
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  certifications: router({
+    save: protectedProcedure
+      .input(z.object({
+        certificationId: z.number(),
+        certificationName: z.string(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        await saveCertification(ctx.user.id, input.certificationId, input.certificationName);
+        return { success: true };
+      }),
+
+    remove: protectedProcedure
+      .input(z.object({
+        certificationId: z.number(),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        await removeSavedCertification(ctx.user.id, input.certificationId);
+        return { success: true };
+      }),
+
+    list: protectedProcedure
+      .query(async ({ ctx }) => {
+        const saved = await getUserSavedCertifications(ctx.user.id);
+        return saved.map(s => s.certificationId);
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;

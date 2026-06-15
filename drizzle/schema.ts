@@ -25,4 +25,13 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+export const savedCertifications = mysqlTable("savedCertifications", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  certificationId: int("certificationId").notNull(),
+  certificationName: varchar("certificationName", { length: 255 }).notNull(),
+  savedAt: timestamp("savedAt").defaultNow().notNull(),
+});
+
+export type SavedCertification = typeof savedCertifications.$inferSelect;
+export type InsertSavedCertification = typeof savedCertifications.$inferInsert;
