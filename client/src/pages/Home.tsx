@@ -188,6 +188,14 @@ export default function Home() {
         };
         return (durationMap[a.duration] || 0) - (durationMap[b.duration] || 0);
       }
+      if (sortBy === "demand") {
+        const demandMap: Record<string, number> = {
+          "Very High": 3,
+          "High": 2,
+          "Medium": 1,
+        };
+        return (demandMap[b.demand] || 0) - (demandMap[a.demand] || 0);
+      }
       return 0;
     });
   }, [selectedLevel, sortBy]);
