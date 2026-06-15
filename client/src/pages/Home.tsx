@@ -441,10 +441,23 @@ export default function Home() {
             Choose the certification that aligns with your career goals and start building expertise in artificial intelligence today.
           </p>
           <div className="flex gap-4 justify-center pt-4">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" onClick={() => setLocation("/compare")}>
               Compare All Certifications
             </Button>
-            <Button size="lg" variant="outline">
+            <Button size="lg" variant="outline" onClick={() => {
+              const content = `AI CERTIFICATIONS GUIDE 2026\n${'='.repeat(50)}\n\n` +
+                certifications.map((c, i) =>
+                  `${i+1}. ${c.name}\n   Provider: ${c.provider}\n   Cost: $${c.cost}\n   Duration: ${c.duration}\n   Level: ${c.level}\n   Focus: ${c.focus}\n   Career Path: ${c.careerPath}\n   Demand: ${c.demand}\n`
+                ).join('\n') +
+                `\n${'='.repeat(50)}\nSource: AI Certifications Report 2026\nGenerated: ${new Date().toLocaleDateString()}`;
+              const blob = new Blob([content], { type: 'text/plain' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'AI_Certifications_Guide_2026.txt';
+              a.click();
+              URL.revokeObjectURL(url);
+            }}>
               Download Guide
             </Button>
           </div>
@@ -454,7 +467,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-border py-12 bg-white/30 backdrop-blur-sm">
         <div className="container">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
+          <div className="grid md:grid-cols-5 gap-8 mb-8">
             <div>
               <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663762501650/DwFYaJNHveEGswpzHMApE5/logo-mark-Dgx3k9fy2qEuDnRxWtPLZU.webp" alt="AI Certifications" className="w-12 h-12 mb-3" />
               <p className="text-sm text-muted-foreground">Your guide to AI certification success</p>
