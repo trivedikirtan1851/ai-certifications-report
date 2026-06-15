@@ -225,13 +225,16 @@ export default function Home() {
               <p className="text-lg text-muted-foreground max-w-lg leading-relaxed">
                 Comprehensive research on the top 10 AI certifications recognized by employers. Compare costs, duration, and career impact to make an informed decision.
               </p>
-              <div className="flex gap-4 pt-4">
+              <div className="flex gap-4 pt-4 flex-wrap">
                 <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" onClick={() => setLocation("/quiz")}>
                   Take Quiz
                   <ChevronDown className="ml-2 w-4 h-4" />
                 </Button>
                 <Button size="lg" variant="outline" onClick={() => setLocation("/saved")}>
                   My Saved Certifications
+                </Button>
+                <Button size="lg" variant="outline" className="border-accent text-accent hover:bg-accent/10" onClick={() => setLocation("/login")}>
+                  Sign In
                 </Button>
               </div>
             </div>
