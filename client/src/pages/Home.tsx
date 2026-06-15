@@ -5,6 +5,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 import { ChevronDown, TrendingUp, Clock, DollarSign, Target } from "lucide-react";
 import { CertificationModal } from "@/components/CertificationModal";
+import { useLocation } from "wouter";
 
 /**
  * Design System: Asymmetric Knowledge Hub
@@ -158,6 +159,7 @@ const demandData = [
 ];
 
 export default function Home() {
+  const [, setLocation] = useLocation();
   const [selectedLevel, setSelectedLevel] = useState<string>("all");
   const [sortBy, setSortBy] = useState<"cost" | "duration" | "demand">("demand");
   const [selectedCert, setSelectedCert] = useState<typeof certifications[0] | null>(null);
@@ -216,12 +218,12 @@ export default function Home() {
                 Comprehensive research on the top 10 AI certifications recognized by employers. Compare costs, duration, and career impact to make an informed decision.
               </p>
               <div className="flex gap-4 pt-4">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                  Explore Certifications
+                <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" onClick={() => setLocation("/quiz")}>
+                  Take Quiz
                   <ChevronDown className="ml-2 w-4 h-4" />
                 </Button>
-                <Button size="lg" variant="outline">
-                  Compare by Level
+                <Button size="lg" variant="outline" onClick={() => setLocation("/saved")}>
+                  My Saved Certifications
                 </Button>
               </div>
             </div>

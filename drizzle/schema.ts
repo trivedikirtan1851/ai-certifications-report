@@ -35,3 +35,32 @@ export const savedCertifications = mysqlTable("savedCertifications", {
 
 export type SavedCertification = typeof savedCertifications.$inferSelect;
 export type InsertSavedCertification = typeof savedCertifications.$inferInsert;
+
+export const certificationReviews = mysqlTable("certificationReviews", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  certificationId: int("certificationId").notNull(),
+  certificationName: varchar("certificationName", { length: 255 }).notNull(),
+  rating: int("rating").notNull(),
+  review: text("review"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CertificationReview = typeof certificationReviews.$inferSelect;
+export type InsertCertificationReview = typeof certificationReviews.$inferInsert;
+
+export const quizResponses = mysqlTable("quizResponses", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  experience: varchar("experience", { length: 50 }).notNull(),
+  budget: varchar("budget", { length: 50 }).notNull(),
+  timeframe: varchar("timeframe", { length: 50 }).notNull(),
+  focus: varchar("focus", { length: 100 }).notNull(),
+  goal: varchar("goal", { length: 100 }).notNull(),
+  recommendedCertifications: text("recommendedCertifications"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type QuizResponse = typeof quizResponses.$inferSelect;
+export type InsertQuizResponse = typeof quizResponses.$inferInsert;
