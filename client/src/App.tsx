@@ -11,6 +11,9 @@ import AdminPanel from "./pages/AdminPanel";
 
 import CompareAll from "./pages/CompareAll";
 import Login from "./pages/Login";
+import EmailVerification from "./pages/EmailVerification";
+import ForgotPassword from "./pages/ForgotPassword";
+import SocialLogin from "./pages/SocialLogin";
 function Router() {
   return (
     <Switch>
@@ -20,7 +23,10 @@ function Router() {
       <Route path={"/admin"} component={AdminPanel} />
       <Route path={"/404"} component={NotFound} />
       <Route path={"/compare"} component={CompareAll} />
-      <Route path={"/login"} component={Login} />
+      <Route path={"login"} component={Login} />
+      <Route path={"verify-email"} component={EmailVerification} />
+      <Route path={"forgot-password"} component={ForgotPassword} />
+      <Route path={"social-login"} component={SocialLogin} />
       {/* Final fallback route */}
       <Route component={NotFound} />
     </Switch>

@@ -66,6 +66,33 @@ export default function Login() {
               </Button>
             </Card>
 
+            {/* User - Social Login */}
+            <Card className="premium-card p-6 space-y-4">
+              <h3 className="font-semibold text-foreground text-lg">Social Login</h3>
+              <p className="text-sm text-muted-foreground">
+                Sign in with Google or GitHub
+              </p>
+              <Button
+                onClick={() => setLocation("/social-login")}
+                variant="outline"
+                size="lg"
+                className="w-full border-2 border-accent/30 hover:border-accent/60"
+              >
+                Sign in with Social Account
+              </Button>
+            </Card>
+
+            {/* User - Forgot Password */}
+            <div className="text-center">
+              <Button
+                onClick={() => setLocation("/forgot-password")}
+                variant="ghost"
+                className="text-accent hover:bg-accent/10"
+              >
+                Forgot your password?
+              </Button>
+            </div>
+
             {/* User Features */}
             <Card className="premium-card p-4 bg-accent/5 border-accent/20">
               <h4 className="font-semibold text-foreground mb-3 text-sm">User Features:</h4>
@@ -101,6 +128,17 @@ export default function Login() {
                 Admin Sign in
               </Button>
             </Card>
+
+            {/* Admin - Forgot Password */}
+            <div className="text-center">
+              <Button
+                onClick={() => setLocation("/forgot-password")}
+                variant="ghost"
+                className="text-accent hover:bg-accent/10"
+              >
+                Forgot your password?
+              </Button>
+            </div>
 
             {/* Admin Features */}
             <Card className="premium-card p-4 bg-accent/5 border-accent/20">
